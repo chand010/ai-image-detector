@@ -62,7 +62,7 @@ class SmaugEvaluationTests(unittest.TestCase):
             manifest = root / "manifest.csv"
             manifest.write_text(
                 "path,label,split,source,generator\n"
-                "../outside-image.bin,real,test,camera,none\n",
+                f"../{root.name}-outside-image.bin,real,test,camera,none\n",
                 encoding="utf-8",
             )
             with self.assertRaisesRegex(ValueError, "escapes"):
