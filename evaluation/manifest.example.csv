@@ -1,0 +1,3 @@
+path,label,split,source,generator
+images/real/replace_with_real_photo_001.jpg,real,test,camera_collection,none
+images/ai/replace_with_ai_image_001.png,ai,test,ai_collection,record_actual_generator

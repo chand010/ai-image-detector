@@ -2,7 +2,7 @@ name: PHP and local detector tests
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'feature/smaug-evaluation-harness']
   pull_request:
     branches: [main]
 
@@ -45,10 +45,13 @@ jobs:
             echo "Checking $file"
             bash -n "$file"
           done < <(find . -type f -name '*.sh' -not -path './.git/*' -print0)
-      - name: Compile Python helper and run score-mapping tests
+      - name: Install evaluation test dependencies
+        run: python -m pip install -r requirements-evaluation.txt
+      - name: Compile Python helpers and run score/evaluation tests
         run: |
-          python -m py_compile scripts/smaug_detect.py tests/test_smaug_detector.py
+          python -m py_compile scripts/smaug_detect.py scripts/evaluate_smaug.py tests/test_smaug_detector.py tests/test_smaug_evaluation.py
           python tests/test_smaug_detector.py
+          python tests/test_smaug_evaluation.py
       - name: Run source-level security checks
         run: php tests/security_checks.php
       - name: Run offline provenance response mapper tests
