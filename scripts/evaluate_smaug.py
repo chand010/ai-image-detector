@@ -17,10 +17,12 @@ import importlib.util
 import json
 import math
 import sys
+import os
 from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
+DEFAULT_MODEL_REVISION = "c7c95951e04a87b884a4ad479401b1128c3903bd"
 VALID_LABELS = {"real": 0, "ai": 1}
 VALID_SPLITS = {"train", "validation", "test"}
 REQUIRED_COLUMNS = {"path", "label", "split", "source", "generator"}
@@ -219,7 +221,7 @@ def main() -> int:
 
         metrics = {
             "model_id": helper.MODEL_ID,
-            "model_revision": "c7c95951e04a87b884a4ad479401b1128c3903bd",
+            "model_revision": (os.environ.get("SMAUG_MODEL_REVISION", DEFAULT_MODEL_REVISION).strip() or DEFAULT_MODEL_REVISION),
             "manifest": str(args.manifest),
             "evaluation_split": "test",
             "threshold": args.threshold,
