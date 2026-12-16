@@ -90,9 +90,9 @@ def validate_no_cross_split_duplicates(rows: list[dict[str, Any]]) -> None:
     for row in rows:
         digest = sha256_file(row["path"])
         previous = seen.get(digest)
-        if previous and previous[0] != row["split"]:
+        if previous:
             raise ValueError(
-                f"Exact duplicate crosses dataset splits: manifest lines "
+                f"Exact duplicate appears more than once: manifest lines "
                 f"{previous[1]} ({previous[0]}) and {row['line']} ({row['split']})"
             )
         seen[digest] = (row["split"], row["line"])
