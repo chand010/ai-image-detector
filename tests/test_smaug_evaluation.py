@@ -44,7 +44,7 @@ class SmaugEvaluationTests(unittest.TestCase):
                 {"path": a, "split": "train", "line": 2},
                 {"path": b, "split": "test", "line": 3},
             ]
-            with self.assertRaisesRegex(ValueError, "crosses dataset splits"):
+            with self.assertRaisesRegex(ValueError, "Exact duplicate appears more than once"):
                 evaluate.validate_no_cross_split_duplicates(rows)
 
     def test_score_rejects_nan(self):
