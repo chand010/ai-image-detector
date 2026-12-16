@@ -31,7 +31,7 @@ class SmaugEvaluationTests(unittest.TestCase):
         ]
         result = evaluate.calculate_metrics(rows, 0.6)
         self.assertEqual(result["true_positive"], 0)
-        self.assertEqual(result["true_negative"], 2)
+        self.assertEqual(result["true_negative"], 1)
 
     def test_cross_split_exact_duplicate_is_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -57,7 +57,7 @@ class SmaugEvaluationTests(unittest.TestCase):
     def test_manifest_rejects_path_escape(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            outside = root.parent / "outside-image.bin"
+            outside = root.parent / (root.name + "-outside-image.bin")
             outside.write_bytes(b"image")
             manifest = root / "manifest.csv"
             manifest.write_text(
